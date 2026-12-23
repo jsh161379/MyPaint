@@ -52,6 +52,7 @@ IDD_MYPAINT_DIALOG DIALOGEX 0, 0, 480, 300
 STYLE DS_SETFONT | DS_FIXEDSYS | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME | WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_CLIPCHILDREN
 EXSTYLE WS_EX_APPWINDOW
 CAPTION "MyPaint"
+MENU IDR_MAINMENU
 FONT 9, "MS Shell Dlg", 0, 0, 0x1
 BEGIN
     CONTROL         "펜",IDC_TOOL_PEN,"Button",BS_AUTORADIOBUTTON | BS_PUSHLIKE | WS_GROUP | WS_TABSTOP,6,8,32,18
@@ -72,6 +73,39 @@ BEGIN
     CONTROL         "",IDC_PALETTE_7,"Button",BS_OWNERDRAW | WS_TABSTOP,320,18,12,10
     CONTROL         "",IDC_PALETTE_8,"Button",BS_OWNERDRAW | WS_TABSTOP,334,18,12,10
     CONTROL         "",IDC_PALETTE_LAST,"Button",BS_OWNERDRAW | WS_TABSTOP,348,18,12,10
+END
+
+IDR_MAINMENU MENU
+BEGIN
+    POPUP "파일(&F)"
+    BEGIN
+        MENUITEM "새로 만들기(&N)\tCtrl+N",          ID_FILE_NEW
+        MENUITEM "열기(&O)...\tCtrl+O",              ID_FILE_OPEN
+        MENUITEM "저장(&S)\tCtrl+S",                 ID_FILE_SAVE
+        MENUITEM "다른 이름으로 저장(&A)...\tCtrl+Shift+S", ID_FILE_SAVE_AS
+        MENUITEM SEPARATOR
+        MENUITEM "끝내기(&X)",                        ID_APP_EXIT
+    END
+    POPUP "편집(&E)"
+    BEGIN
+        MENUITEM "실행 취소(&U)\tCtrl+Z",             ID_EDIT_UNDO
+        MENUITEM "다시 실행(&R)\tCtrl+Y",             ID_EDIT_REDO
+    END
+    POPUP "보기(&V)"
+    BEGIN
+        MENUITEM "그리기 과정 다시 보기(&P)\tF5",        ID_VIEW_REPLAY
+    END
+END
+
+IDR_ACCEL ACCELERATORS
+BEGIN
+    "N",            ID_FILE_NEW,            VIRTKEY, CONTROL, NOINVERT
+    "O",            ID_FILE_OPEN,           VIRTKEY, CONTROL, NOINVERT
+    "S",            ID_FILE_SAVE,           VIRTKEY, CONTROL, NOINVERT
+    "S",            ID_FILE_SAVE_AS,        VIRTKEY, CONTROL, SHIFT, NOINVERT
+    "Z",            ID_EDIT_UNDO,           VIRTKEY, CONTROL, NOINVERT
+    "Y",            ID_EDIT_REDO,           VIRTKEY, CONTROL, NOINVERT
+    VK_F5,          ID_VIEW_REPLAY,         VIRTKEY, NOINVERT
 END
 
 VS_VERSION_INFO VERSIONINFO
